@@ -28,4 +28,11 @@
 3. library/nginx：官方维护镜像；bitnami/nginx：第三方打包维护，配置方式不一样。
 选择理由：alpine 体积小、启动快，满足静态网页部署需求，适合本次作业。
 
+## 任务五 Docker Compose 反向代理
+1. docker-compose 是容器编排工具，可以用一个配置文件定义多个容器，一条命令统一管理，方便环境迁移。
+2. 包含两个服务：web（存放个人主页）、proxy（反向代理）；proxy 设置 ports 对外暴露端口。
+3. proxy 通过服务名 web 访问后端页面；web 不需要对外映射端口，在 compose 私有网桥内部通信。
+4. compose 默认创建 bridge 网络，同一个网络下服务名可以被 DNS 解析。
+5. depends_on 仅控制容器启动先后顺序，不能保证 web 里面 nginx 服务已经就绪。
+
 
